@@ -51,7 +51,7 @@ export const info: InfoItem[] = [
         mobile: "(548) 889-5647",
         email: "waterloo@themadpizza.ca",
         location: "572 King St N, Waterloo, ON",
-        orderUrl: "https://order.toasttab.com/online/mad-pizza-waterloo",
+        orderUrl: "https://order.toasttab.com/online/mad-pizza-waterloo-572-king-street-north",
       },
     ],
     socials: [
