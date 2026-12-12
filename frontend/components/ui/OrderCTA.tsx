@@ -100,31 +100,31 @@ export default function OrderCTA() {
       {/* Center Content Card */}
       <div
         ref={contentRef}
-        className="relative w-full max-w-lg mx-auto min-h-[400px] md:min-h-[520px] aspect-[5/4] flex p-4 pb-8 lg:pb-12 overflow-hidden will-change-transform"
+        className="relative w-full max-w-lg mx-auto aspect-square flex p-3.5 pb-6 sm:p-6 sm:pb-10 lg:pb-12 overflow-hidden will-change-transform"
       >
         <Image
           src={assets.images.ctaFrame}
           alt=""
           fill
-          className="object-contain lg:object-cover object-center"
+          className="object-contain object-center"
         />
 
-        <div className="relative z-10 mt-auto text-center space-y-4 w-full max-w-md mx-auto">
-          <h3 className="text-dark font-geist font-bold uppercase leading-tight tracking-wide text-2xl sm:text-3xl md:text-4xl lg:text-4xl">
+        <div className="relative z-10 mt-auto text-center space-y-2 sm:space-y-4 w-full max-w-md mx-auto">
+          <h3 className="text-dark font-geist font-bold uppercase leading-tight tracking-wide text-xl sm:text-3xl md:text-4xl">
             CRAVING MAD PIZZA?
           </h3>
 
-          <p className="text-dark font-geist text-base sm:text-lg">
+          <p className="text-dark font-geist text-xs sm:text-lg">
             Your next pizza is only a few clicks away.
           </p>
 
-          <div className="flex justify-center items-center gap-4">
+          <div className="flex flex-wrap sm:flex-nowrap justify-center items-center gap-2 sm:gap-4">
             {
               infodata.branches.map((branch, index) => (
                 <Button
                   key={index}
                   href={branch.orderUrl}
-                  className="inline-block whitespace-nowrap"
+                  className="inline-block whitespace-nowrap text-xs! sm:text-xl! px-3.5! py-1.5! sm:px-6! sm:py-2!"
                   target="_blank"
                 >
                   Order {branch.name}

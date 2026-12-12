@@ -84,36 +84,36 @@ export const pizzaMenuItems: PizzaMenuItemType[] = [
   // FEATURES
   // =====================================================
 
-  {
-    id: 5,
-    name: "The Ultimate Pizza Deal",
-    description:
-      "Choose Any Two Medium Signature Pizzas, Two Dips and Two Drinks",
-    price: "$39.99",
-    category: "features",
-    image: assets.images.menuItem.features1,
-  },
+  // {
+  //   id: 5,
+  //   name: "The Ultimate Pizza Deal",
+  //   description:
+  //     "Choose Any Two Medium Signature Pizzas, Two Dips and Two Drinks",
+  //   price: "$39.99",
+  //   category: "features",
+  //   image: assets.images.menuItem.features1,
+  // },
 
   // =====================================================
   // COMBOS
   // =====================================================
 
-  {
-    id: 7,
-    name: "The Ultimate Pizza Deal",
-    description:
-      "Choose Any Two Medium Signature Pizzas, Two Dips and Two Drinks",
-    price: "$39.99",
-    category: "combos",
-    image: assets.images.menuItem.combo1,
-  },
+  // {
+  //   id: 7,
+  //   name: "The Ultimate Pizza Deal",
+  //   description:
+  //     "Choose Any Two Medium Signature Pizzas, Two Dips and Two Drinks",
+  //   price: "$39.99",
+  //   category: "combos",
+  //   image: assets.images.menuItem.combo1,
+  // },
 
   {
     id: 8,
     name: "Combo One",
     description:
       "Create your own custom specially priced ONE topping pizza",
-    price: "$12.49",
+    price: "$15",
     category: "combos",
     image: assets.images.menuItem.combo2,
   },

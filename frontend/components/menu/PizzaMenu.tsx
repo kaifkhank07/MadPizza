@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { BlurInText } from "../animations";
 import { useOrderModal } from "../util/OrderModalContext";
@@ -64,11 +64,11 @@ function PizzaCard({
                         {item.price}
                     </div>
 
-                    {/* <div>
+                    <div>
                         <Button onClick={onAddToCart} className="inline-block">
                             Order Now
                         </Button>
-                    </div> */}
+                    </div>
                 </div>
             </div>
         </div>
@@ -83,6 +83,76 @@ function Divider() {
 export default function PizzaMenu() {
     const [activeCategory, setActiveCategory] = useState<PizzaMenuCategory>("most popular");
     const { openModal } = useOrderModal();
+    const categoriesRef = useRef<HTMLDivElement>(null);
+    const dragStateRef = useRef({
+        isDown: false,
+        startX: 0,
+        startScrollLeft: 0,
+        hasDragged: false,
+    });
+
+    useEffect(() => {
+        const container = categoriesRef.current;
+        if (!container) return;
+
+        // Translate vertical mouse wheel scrolling into horizontal scrolling when overflowing
+        const handleWheel = (e: WheelEvent) => {
+            if (container.scrollWidth <= container.clientWidth) return;
+            if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+
+            const delta =
+                e.deltaMode === 1
+                    ? e.deltaY * 32
+                    : e.deltaMode === 2
+                        ? e.deltaY * container.clientWidth
+                        : e.deltaY;
+
+            const canScrollRight =
+                delta > 0 &&
+                container.scrollLeft + container.clientWidth < container.scrollWidth - 1;
+            const canScrollLeft = delta < 0 && container.scrollLeft > 0;
+
+            if (canScrollRight || canScrollLeft) {
+                e.preventDefault();
+                container.scrollLeft += delta;
+            }
+        };
+
+        const handleMouseMove = (e: MouseEvent) => {
+            const drag = dragStateRef.current;
+            if (!drag.isDown) return;
+
+            const dx = e.pageX - drag.startX;
+            if (Math.abs(dx) > 5) {
+                drag.hasDragged = true;
+            }
+            if (drag.hasDragged) {
+                container.scrollLeft = drag.startScrollLeft - dx;
+            }
+        };
+
+        const handleMouseUp = () => {
+            const drag = dragStateRef.current;
+            if (!drag.isDown) return;
+
+            drag.isDown = false;
+            if (drag.hasDragged) {
+                setTimeout(() => {
+                    dragStateRef.current.hasDragged = false;
+                }, 0);
+            }
+        };
+
+        container.addEventListener("wheel", handleWheel, { passive: false });
+        window.addEventListener("mousemove", handleMouseMove);
+        window.addEventListener("mouseup", handleMouseUp);
+
+        return () => {
+            container.removeEventListener("wheel", handleWheel);
+            window.removeEventListener("mousemove", handleMouseMove);
+            window.removeEventListener("mouseup", handleMouseUp);
+        };
+    }, []);
 
     const filteredItems = pizzaMenuItems.filter(
         (item) => item.category === activeCategory
@@ -104,7 +174,26 @@ export default function PizzaMenu() {
                     />
 
                     {/* Category Filter Pills */}
-                    <div className="flex items-center gap-4 pt-2 overflow-x-auto scrollbar-hide" >
+                    <div
+                        ref={categoriesRef}
+                        onMouseDown={(e) => {
+                            if (e.button !== 0 || !categoriesRef.current) return;
+                            dragStateRef.current = {
+                                isDown: true,
+                                startX: e.pageX,
+                                startScrollLeft: categoriesRef.current.scrollLeft,
+                                hasDragged: false,
+                            };
+                        }}
+                        onClickCapture={(e) => {
+                            if (dragStateRef.current.hasDragged) {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                dragStateRef.current.hasDragged = false;
+                            }
+                        }}
+                        className="flex items-center gap-4 pt-2 overflow-x-auto scrollbar-hide select-none cursor-grab active:cursor-grabbing"
+                    >
                         {pizzaMenuCategories.map((item, index) => {
                             const isActive = activeCategory === item;
                             return (

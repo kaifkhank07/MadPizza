@@ -167,7 +167,7 @@ export default function Footer() {
             </div>
 
             {/* Col 4 – Schedule */}
-            <div className="px-4 py-8 lg:pl-8 lg:pb-40 border-b-3 sm:border-b-0 lg:border-l-3 border-white/20 border-dotted space-y-4 lg:space-y-8">
+            <div className="px-4 py-8 lg:pl-8 lg:pb-40 lg:border-l-3 border-white/20 border-dotted space-y-4 lg:space-y-8">
               {/* <ColTitle>Schedule</ColTitle> */}
               {/* <ul className="space-y-2">
                 {schedule.map(({ day, hours }) => (
@@ -193,12 +193,11 @@ export default function Footer() {
         </div>
 
         {/* ── Bottom copyright bar ── */}
-        <div className="flex justify-center items-center gap-2 text-center text-white/70 font-kanit font-light text-base lg:text-lg tracking-wide">
+        <div className="flex flex-col sm:flex-row justify-center items-center gap-1 sm:gap-2 text-center text-white/70 font-kanit font-light text-base lg:text-lg tracking-wide">
           <p className="">
             © 2026 Copyright - {infodata.name} All Rights Reserved
-
           </p>
-          <span> | </span>
+          <span className="hidden sm:inline"> | </span>
           <a href={infodata.developBy.url} target="_blank" className="hover:text-white transition-colors">
             {`Developed by ${infodata.developBy.name}`}
           </a>
