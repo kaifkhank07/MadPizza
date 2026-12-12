@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { Pizza } from "lucide-react";
 import { BlurInText } from "../animations";
 import { useOrderModal } from "../util/OrderModalContext";
 import {
@@ -212,26 +213,57 @@ export default function PizzaMenu() {
 
                 {/* Menu Cards Grid with Row Dividers */}
                 <div className="space-y-6 sm:space-y-8">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
-                        {filteredItems.map((item, index) => {
-                            // Show a light horizontal divider after every pair of items (row separator)
-                            const showDivider =
-                                index > 0 &&
-                                index % 2 === 1 &&
-                                index < filteredItems.length - 1;
-
-                            return (
-                                <div key={item.id} className="contents">
-                                    <PizzaCard item={item} onAddToCart={openModal} />
-                                    {showDivider && (
-                                        <div className="col-span-1 lg:col-span-2 my-2 sm:my-3">
-                                            <Divider />
-                                        </div>
-                                    )}
+                    {filteredItems.length === 0 ? (
+                        <div className="bg-white rounded-2xl px-6 py-12 sm:py-16 text-center max-w-2xl mx-auto space-y-4">
+                            <div className="w-14 h-14 mx-auto rounded-full bg-[#FFF8F0] flex items-center justify-center text-primary">
+                                <Pizza className="w-7 h-7" aria-hidden="true" />
+                            </div>
+                            <div className="space-y-1.5">
+                                <h3 className="font-geist font-bold text-dark text-xl sm:text-2xl uppercase tracking-wide">
+                                    No Items Available Yet
+                                </h3>
+                                <p className="font-kanit text-gray-700 text-base sm:text-lg max-w-md mx-auto">
+                                    There are no items under{" "}
+                                    <span className="font-medium text-dark capitalize">
+                                        {activeCategory}
+                                    </span>{" "}
+                                    right now. Please check back soon or explore another category.
+                                </p>
+                            </div>
+                            {activeCategory !== "most popular" && (
+                                <div className="pt-2">
+                                    <Button
+                                        variant="primary"
+                                        onClick={() => setActiveCategory("most popular")}
+                                        className="inline-block"
+                                    >
+                                        View Most Popular
+                                    </Button>
                                 </div>
-                            );
-                        })}
-                    </div>
+                            )}
+                        </div>
+                    ) : (
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+                            {filteredItems.map((item, index) => {
+                                // Show a light horizontal divider after every pair of items (row separator)
+                                const showDivider =
+                                    index > 0 &&
+                                    index % 2 === 1 &&
+                                    index < filteredItems.length - 1;
+
+                                return (
+                                    <div key={item.id} className="contents">
+                                        <PizzaCard item={item} onAddToCart={openModal} />
+                                        {showDivider && (
+                                            <div className="col-span-1 lg:col-span-2 my-2 sm:my-3">
+                                                <Divider />
+                                            </div>
+                                        )}
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    )}
                 </div>
             </div>
 
